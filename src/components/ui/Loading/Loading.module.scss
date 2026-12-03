@@ -1,0 +1,9 @@
+@use "../../../styles/mixins" as m;
+
+.loading {
+  display: grid;
+  min-height: 40vh;
+  place-items: center;
+  color: var(--color-muted);
+  @include m.text(sm);
+}

@@ -1,0 +1,20 @@
+@use "../../../styles/mixins" as m;
+
+.nav {
+  margin-top: 1.5rem;
+}
+
+.list {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  @include m.hide-scrollbar;
+
+  @include m.up(sm) {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

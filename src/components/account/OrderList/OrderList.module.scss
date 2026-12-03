@@ -1,0 +1,21 @@
+@use "../../../styles/mixins" as m;
+
+.title {
+  font-weight: 600;
+  @include m.text(xl);
+}
+
+.content {
+  margin-top: 1.25rem;
+}
+
+.error {
+  color: var(--color-danger);
+  @include m.text(sm);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

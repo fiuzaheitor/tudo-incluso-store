@@ -1,0 +1,38 @@
+@use "../../../styles/mixins" as m;
+
+.chip {
+  display: inline-flex;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  padding-inline: 0.875rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition:
+    color 150ms,
+    background-color 150ms,
+    border-color 150ms;
+  @include m.text(sm);
+
+  @include m.hover {
+    border-color: m.alpha(fg, 25%);
+    color: var(--color-fg);
+  }
+
+  &[aria-current="true"] {
+    border-color: var(--color-fg);
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+}
+
+.dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--line);
+}

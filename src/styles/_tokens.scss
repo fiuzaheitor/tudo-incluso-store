@@ -1,0 +1,53 @@
+$colors: (
+  bg: #ffffff,
+  surface: #f7faf7,
+  surface-2: #eef4ef,
+  border: #dce5de,
+  fg: #12261e,
+  muted: #55665e,
+  accent: #0f5a43,
+  on-accent: #ffffff,
+  highlight: #ffd23f,
+  on-highlight: #1b1714,
+  product: #b23a6f,
+  service: #55606d,
+  rental: #a0521a,
+  danger: #c2362b,
+  success: #1f7a4d,
+  warning: #8a6100,
+);
+
+$radii: (
+  card: 14px,
+  control: 10px,
+);
+
+$shadows: (
+  card: 0 25px 50px -12px rgb(0 0 0 / 0.1),
+  menu: 0 25px 50px -12px rgb(0 0 0 / 0.15),
+);
+
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+$text: (
+  xs: (0.75rem, 1rem),
+  sm: (0.875rem, 1.25rem),
+  base: (1rem, 1.5rem),
+  lg: (1.125rem, 1.75rem),
+  xl: (1.25rem, 1.75rem),
+  2xl: (1.5rem, 2rem),
+  3xl: (1.875rem, 2.25rem),
+  4xl: (2.25rem, 2.5rem),
+  5xl: (3rem, 1),
+  6xl: (3.75rem, 1),
+);
+
+$content-width: 80rem;
+$gutter: 1rem;
+$gutter-sm: 1.5rem;
+$ease: cubic-bezier(0.4, 0, 0.2, 1);

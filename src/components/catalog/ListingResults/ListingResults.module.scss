@@ -1,0 +1,16 @@
+@use "../../../styles/mixins" as m;
+
+.unavailable {
+  margin-top: 2rem;
+}
+
+.count {
+  margin-top: 2rem;
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.grid,
+.empty {
+  margin-top: 1rem;
+}

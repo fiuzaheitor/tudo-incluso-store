@@ -1,0 +1,123 @@
+@use "../../../styles/mixins" as m;
+
+.summary {
+  @include m.card;
+  padding: 1.25rem;
+
+  @include m.up(sm) {
+    padding: 1.5rem;
+  }
+
+  @include m.up(lg) {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+.title {
+  font-weight: 600;
+  @include m.text(lg);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  @include m.text(sm);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.label {
+  color: var(--color-muted);
+}
+
+.value {
+  font-family: var(--font-mono);
+}
+
+.block {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.25rem;
+}
+
+.cepLabel {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+  @include m.text(sm);
+}
+
+.cep {
+  @include m.input;
+  font-family: var(--font-mono);
+}
+
+.message {
+  margin-top: 0.375rem;
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.options {
+  margin-top: 0.75rem;
+}
+
+.services {
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.25rem;
+}
+
+.totalLabel {
+  font-weight: 500;
+}
+
+.totalValue {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  @include m.text(2xl);
+}
+
+.withoutShipping {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  text-align: right;
+  @include m.text(xs);
+}
+
+.checkout {
+  margin-top: 1.5rem;
+}
+
+.continue {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  text-align: center;
+  @include m.text(sm);
+
+  @include m.hover {
+    color: var(--color-fg);
+  }
+}

@@ -1,0 +1,77 @@
+@use "../../../styles/mixins" as m;
+
+.strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  scroll-snap-type: x proximity;
+  @include m.hide-scrollbar;
+
+  @include m.up(sm) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  @include m.up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include m.up(lg) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.item {
+  width: 10rem;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+
+  @include m.up(sm) {
+    width: auto;
+  }
+}
+
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  padding: 1rem;
+  transition:
+    border-color 150ms m.$ease,
+    background-color 150ms m.$ease;
+
+  @include m.hover {
+    border-color: m.line-alpha(45%);
+    background: var(--color-surface-2);
+  }
+}
+
+.icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: m.line-alpha(12%);
+  color: var(--line);
+}
+
+.name {
+  display: block;
+  font-weight: 500;
+  @include m.text(sm);
+}
+
+.count {
+  color: var(--color-muted);
+  @include m.text(xs);
+}

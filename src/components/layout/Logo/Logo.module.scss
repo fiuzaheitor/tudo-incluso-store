@@ -1,0 +1,20 @@
+@use "../../../styles/mixins" as m;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.name {
+  width: auto;
+  height: 18px;
+}
+
+.compact {
+  height: 1rem;
+
+  @include m.up(sm) {
+    height: 18px;
+  }
+}

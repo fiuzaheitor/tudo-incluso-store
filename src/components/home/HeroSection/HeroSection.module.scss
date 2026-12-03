@@ -1,0 +1,42 @@
+@use "../../../styles/mixins" as m;
+
+.section {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  @include m.circuit-pattern;
+}
+
+.glow {
+  position: absolute;
+  top: -12rem;
+  left: 50%;
+  width: 64rem;
+  height: 40rem;
+  transform: translateX(-50%);
+  @include m.soft-glow;
+}
+
+.inner {
+  @include m.shell;
+  position: relative;
+  padding-block: 1.5rem;
+
+  @include m.up(sm) {
+    padding-block: 2.5rem;
+  }
+}
+
+.skeleton {
+  height: 28rem;
+  border-radius: var(--radius-card);
+
+  @include m.up(sm) {
+    height: 31rem;
+  }
+}

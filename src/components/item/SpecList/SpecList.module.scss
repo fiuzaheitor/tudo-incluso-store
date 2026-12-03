@@ -1,0 +1,33 @@
+@use "../../../styles/mixins" as m;
+
+.title {
+  font-weight: 600;
+  @include m.text(2xl);
+}
+
+.list {
+  margin-top: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 40%) 1fr;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  @include m.text(sm);
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.label {
+  color: var(--color-muted);
+}
+
+.value {
+  font-family: var(--font-mono);
+}

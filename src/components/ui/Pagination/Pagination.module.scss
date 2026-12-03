@@ -1,0 +1,37 @@
+@use "../../../styles/mixins" as m;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+.link,
+.number {
+  display: grid;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  padding-inline: 0.75rem;
+  @include m.text(sm);
+
+  @include m.hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.number {
+  font-family: var(--font-mono);
+
+  &[aria-current="page"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}

@@ -1,0 +1,20 @@
+@use "../../../styles/mixins" as m;
+
+.empty {
+  margin-top: 2rem;
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+
+  @include m.up(lg) {
+    grid-template-columns: 1fr 23rem;
+    align-items: start;
+  }
+}
+
+.list {
+  @include m.card;
+}

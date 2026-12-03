@@ -1,0 +1,114 @@
+@use "../../../styles/mixins" as m;
+
+.skeleton {
+  height: 20rem;
+  border-radius: var(--radius-card);
+}
+
+.box {
+  height: fit-content;
+  @include m.card;
+  padding: 1.25rem;
+}
+
+.title {
+  font-weight: 600;
+  @include m.text(lg);
+}
+
+.hint {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.login {
+  margin-top: 1.25rem;
+}
+
+.rating {
+  margin-top: 1rem;
+}
+
+.legend {
+  font-weight: 500;
+  @include m.text(sm);
+}
+
+.stars {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.star {
+  border-radius: var(--radius-control);
+  padding: 0.25rem;
+  cursor: pointer;
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-accent);
+  }
+}
+
+.filled {
+  color: var(--color-warning);
+  fill: var(--color-warning);
+  transition: color 150ms;
+}
+
+.empty {
+  color: m.alpha(muted, 60%);
+  transition: color 150ms;
+
+  @include m.hover {
+    color: var(--color-muted);
+  }
+}
+
+.ratingError {
+  margin-top: 0.25rem;
+  color: var(--color-danger);
+  @include m.text(xs);
+}
+
+.label {
+  display: block;
+  margin: 1.25rem 0 0.375rem;
+  font-weight: 500;
+  @include m.text(sm);
+}
+
+.textarea {
+  @include m.input;
+  height: auto;
+  padding-block: 0.625rem;
+}
+
+.message {
+  margin-top: 0.375rem;
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.submit {
+  margin-top: 1.25rem;
+}
+
+.ok,
+.fail {
+  margin-top: 0.75rem;
+  @include m.text(sm);
+}
+
+.ok {
+  color: var(--color-success);
+}
+
+.fail {
+  color: var(--color-danger);
+}

@@ -1,0 +1,75 @@
+@use "../../../styles/mixins" as m;
+
+.grid {
+  display: grid;
+  gap: 1rem;
+
+  @include m.up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  padding: 1.5rem;
+}
+
+.icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--line);
+  color: var(--color-on-accent);
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  @include m.text(xl);
+}
+
+.text {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.scope {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1.5rem;
+  @include m.text(sm);
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.check {
+  flex-shrink: 0;
+  color: var(--line);
+}
+
+.link {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.25rem;
+  color: var(--line);
+  font-weight: 500;
+  text-underline-offset: 4px;
+  @include m.text(sm);
+
+  @include m.hover {
+    text-decoration: underline;
+  }
+}

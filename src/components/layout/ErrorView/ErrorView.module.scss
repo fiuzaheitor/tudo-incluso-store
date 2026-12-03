@@ -1,0 +1,22 @@
+@use "../../../styles/mixins" as m;
+
+.page {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 6rem 1rem;
+  text-align: center;
+}
+
+.title {
+  @include m.title;
+  @include m.text(3xl);
+}
+
+.text {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+
+.retry {
+  margin-top: 2rem;
+}

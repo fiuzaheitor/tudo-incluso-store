@@ -1,0 +1,32 @@
+@use "../../../styles/mixins" as m;
+
+.grid {
+  @include m.card-grid;
+}
+
+.card {
+  @include m.card;
+  padding: 0.75rem;
+}
+
+.image {
+  aspect-ratio: 4 / 3;
+}
+
+.category {
+  width: 33.333%;
+  height: 1rem;
+  margin-top: 1rem;
+}
+
+.name {
+  width: 80%;
+  height: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.price {
+  width: 50%;
+  height: 1.5rem;
+  margin-top: 1.5rem;
+}

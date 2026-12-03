@@ -1,0 +1,188 @@
+@use "sass:map";
+@use "sass:list";
+@use "tokens" as t;
+
+$ease: t.$ease;
+
+@function alpha($color, $amount) {
+  @return color-mix(in oklab, var(--color-#{$color}) $amount, transparent);
+}
+
+@function line-alpha($amount) {
+  @return color-mix(in oklab, var(--line) $amount, transparent);
+}
+
+@mixin up($breakpoint) {
+  @media (min-width: map.get(t.$breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin down($breakpoint) {
+  @media (max-width: calc(#{map.get(t.$breakpoints, $breakpoint)} - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin text($size) {
+  $values: map.get(t.$text, $size);
+  font-size: list.nth($values, 1);
+  line-height: list.nth($values, 2);
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@mixin focus-within-ring {
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@mixin visually-shown {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+}
+
+@mixin shell {
+  width: 100%;
+  max-width: t.$content-width;
+  margin-inline: auto;
+  padding-inline: t.$gutter;
+
+  @include up(sm) {
+    padding-inline: t.$gutter-sm;
+  }
+}
+
+@mixin card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+@mixin card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @include up(sm) {
+    gap: 1rem;
+  }
+
+  @include up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@mixin input {
+  height: 2.75rem;
+  width: 100%;
+  border: 1px solid alpha(muted, 70%);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  padding-inline: 0.75rem;
+  color: var(--color-fg);
+  @include text(sm);
+
+  &::placeholder {
+    color: var(--color-muted);
+  }
+
+  &:focus-visible {
+    outline-offset: 1px;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+@mixin title {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@mixin page-title {
+  @include title;
+  @include text(3xl);
+
+  @include up(sm) {
+    @include text(4xl);
+  }
+}
+
+@mixin circuit-pattern {
+  background-image:
+    radial-gradient(circle at 18px 18px, rgb(227 149 82 / 0.5) 2.5px, transparent 3.2px),
+    radial-gradient(circle at 54px 54px, rgb(15 90 67 / 0.16) 1.6px, transparent 2.2px),
+    linear-gradient(to bottom, transparent 17px, rgb(15 90 67 / 0.08) 17px 19px, transparent 19px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 80% at 30% 20%, black 20%, transparent 75%);
+}
+
+@mixin soft-glow {
+  background: radial-gradient(closest-side, rgb(15 90 67 / 0.07), transparent);
+}
+
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+}

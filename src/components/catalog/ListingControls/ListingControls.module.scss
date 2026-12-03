@@ -1,0 +1,56 @@
+@use "../../../styles/mixins" as m;
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: 2rem;
+
+  @include m.up(sm) {
+    display: flex;
+  }
+}
+
+.searchField {
+  flex: 1;
+  grid-column: span 2 / span 2;
+
+  @include m.up(sm) {
+    max-width: 28rem;
+  }
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.searchBox {
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  color: var(--color-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.search {
+  @include m.input;
+  padding-left: 2.25rem;
+}
+
+.sort {
+  @include m.input;
+  padding-right: 2rem;
+
+  @include m.up(sm) {
+    width: 13rem;
+  }
+}

@@ -1,0 +1,25 @@
+@use "../../../styles/mixins" as m;
+
+.breadcrumb {
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.link {
+  @include m.hover {
+    color: var(--color-fg);
+  }
+}
+
+.current {
+  max-width: 100%;
+  color: var(--color-fg);
+  @include m.truncate;
+}

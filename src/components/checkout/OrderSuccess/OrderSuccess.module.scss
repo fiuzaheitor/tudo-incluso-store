@@ -1,0 +1,88 @@
+@use "../../../styles/mixins" as m;
+
+.success {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-block: 1.5rem;
+  text-align: center;
+}
+
+.icon {
+  margin-inline: auto;
+  color: var(--color-success);
+}
+
+.title {
+  margin-top: 1.25rem;
+  @include m.page-title;
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.text {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+
+.box {
+  margin-top: 2rem;
+  @include m.card;
+  padding: 1.5rem;
+}
+
+.codeLabel {
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.code {
+  margin-top: 0.25rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  @include m.text(3xl);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.25rem;
+  text-align: left;
+  @include m.text(sm);
+}
+
+.label {
+  color: var(--color-muted);
+}
+
+.total {
+  margin-top: 0.125rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.payment {
+  margin-top: 0.125rem;
+  font-weight: 500;
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}

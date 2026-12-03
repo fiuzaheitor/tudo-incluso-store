@@ -1,0 +1,58 @@
+@use "../../../styles/mixins" as m;
+
+.price {
+  line-height: 1.25;
+}
+
+.old {
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.off {
+  margin-left: 0.5rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.current {
+  margin-top: 0.125rem;
+}
+
+.unit {
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  @include m.text(lg);
+}
+
+.installments {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.large {
+  .old,
+  .installments {
+    @include m.text(sm);
+  }
+
+  .unit {
+    @include m.text(base);
+  }
+
+  .value {
+    @include m.text(3xl);
+  }
+}

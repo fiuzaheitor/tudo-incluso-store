@@ -1,0 +1,43 @@
+@use "../../../styles/mixins" as m;
+
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  font-weight: 500;
+  @include m.text(xs);
+}
+
+.received {
+  border-color: var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+}
+
+.processing {
+  border-color: m.alpha(warning, 30%);
+  background: m.alpha(warning, 10%);
+  color: var(--color-warning);
+}
+
+.shipped {
+  border-color: m.alpha(fg, 20%);
+  background: m.alpha(fg, 5%);
+  color: var(--color-fg);
+}
+
+.completed {
+  border-color: m.alpha(success, 30%);
+  background: m.alpha(success, 10%);
+  color: var(--color-success);
+}
+
+.canceled {
+  border-color: m.alpha(danger, 30%);
+  background: m.alpha(danger, 10%);
+  color: var(--color-danger);
+}

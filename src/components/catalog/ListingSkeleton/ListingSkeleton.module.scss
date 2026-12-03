@@ -1,0 +1,23 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.controls {
+  height: 2.75rem;
+  max-width: 42rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  width: 7rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+}

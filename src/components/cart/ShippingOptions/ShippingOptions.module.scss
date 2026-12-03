@@ -1,0 +1,66 @@
+@use "../../../styles/mixins" as m;
+
+.none {
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: m.alpha(bg, 40%);
+  padding: 0.75rem;
+  cursor: pointer;
+  transition:
+    border-color 150ms m.$ease,
+    background-color 150ms m.$ease;
+
+  &:has(:checked) {
+    border-color: var(--color-accent);
+    background: m.alpha(accent, 5%);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-accent);
+  }
+}
+
+.radio {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-accent);
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.info {
+  flex: 1;
+  @include m.text(sm);
+}
+
+.name {
+  display: block;
+  font-weight: 500;
+}
+
+.days {
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.price {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  @include m.text(sm);
+}

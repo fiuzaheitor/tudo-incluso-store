@@ -1,0 +1,36 @@
+@use "../../../styles/mixins" as m;
+
+.none {
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icons {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.filled {
+  color: var(--color-warning);
+  fill: var(--color-warning);
+}
+
+.empty {
+  color: m.alpha(muted, 60%);
+}
+
+.count {
+  color: var(--color-muted);
+  @include m.text(xs);
+}
+
+.countLarge {
+  color: var(--color-muted);
+  @include m.text(sm);
+}

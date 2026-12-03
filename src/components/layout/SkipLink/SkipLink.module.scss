@@ -1,0 +1,19 @@
+@use "../../../styles/mixins" as m;
+
+.skip {
+  @include m.visually-hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 500;
+  @include m.text(sm);
+
+  &:focus {
+    @include m.visually-shown;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 50;
+    padding: 0.5rem 1rem;
+  }
+}

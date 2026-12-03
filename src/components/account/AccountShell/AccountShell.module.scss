@@ -1,0 +1,94 @@
+@use "../../../styles/mixins" as m;
+
+.page {
+  @include m.shell;
+  padding-block: 2.5rem;
+}
+
+.title {
+  @include m.page-title;
+}
+
+.greeting {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+
+  @include m.up(lg) {
+    grid-template-columns: 15rem 1fr;
+    align-items: start;
+  }
+}
+
+.nav {
+  min-width: 0;
+
+  @include m.up(lg) {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+
+  @include m.up(lg) {
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.item {
+  flex-shrink: 0;
+}
+
+.logoutItem {
+  @include m.up(lg) {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.5rem;
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 0.625rem 0.75rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  @include m.text(sm);
+
+  @include m.hover {
+    background: var(--color-surface);
+    color: var(--color-fg);
+  }
+
+  &[aria-current="page"] {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-fg);
+  }
+}
+
+.logout {
+  width: 100%;
+}
+
+.content {
+  min-width: 0;
+}

@@ -1,0 +1,116 @@
+@use "../../../styles/mixins" as m;
+
+.placeholder {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.wrapper {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  padding-inline: 0.625rem;
+  @include m.text(sm);
+
+  @include m.hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.label {
+  @include m.visually-hidden;
+
+  @include m.up(sm) {
+    @include m.visually-shown;
+  }
+}
+
+.chevron {
+  display: none;
+  color: var(--color-muted);
+  transition: transform 150ms;
+
+  @include m.up(sm) {
+    display: block;
+  }
+}
+
+.open {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 50;
+  width: 16rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  padding: 0.375rem;
+  box-shadow: var(--shadow-menu);
+}
+
+.user {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.375rem 0.75rem 0.625rem;
+}
+
+.name {
+  display: block;
+  font-weight: 500;
+  @include m.truncate;
+  @include m.text(sm);
+}
+
+.email {
+  display: block;
+  color: var(--color-muted);
+  @include m.truncate;
+  @include m.text(xs);
+}
+
+.links {
+  padding-block: 0.25rem;
+}
+
+.link {
+  display: block;
+  border-radius: var(--radius-control);
+  padding: 0.5rem 0.75rem;
+  @include m.text(sm);
+
+  @include m.hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.25rem;
+}
+
+.logout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  padding: 0.625rem 0.75rem;
+  color: var(--color-muted);
+  text-align: left;
+  @include m.text(sm);
+
+  @include m.hover {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+  }
+}

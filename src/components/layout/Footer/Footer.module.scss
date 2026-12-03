@@ -1,0 +1,69 @@
+@use "../../../styles/mixins" as m;
+
+.footer {
+  margin-top: 6rem;
+  border-top: 1px solid var(--color-border);
+  background: m.alpha(surface, 40%);
+}
+
+.columns {
+  @include m.shell;
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 3rem;
+
+  @include m.up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include m.up(lg) {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  }
+}
+
+.about {
+  max-width: 20rem;
+  margin-top: 1rem;
+  color: var(--color-muted);
+  @include m.text(sm);
+  line-height: 1.625;
+}
+
+.title {
+  font-weight: 600;
+  @include m.text(sm);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.link {
+  @include m.hover {
+    color: var(--color-fg);
+  }
+}
+
+.bottom {
+  border-top: 1px solid var(--color-border);
+}
+
+.bottomInner {
+  @include m.shell;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 1.5rem;
+  color: var(--color-muted);
+  @include m.text(xs);
+
+  @include m.up(sm) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,28 @@
+@use "../../../styles/mixins" as m;
+
+.form {
+  position: relative;
+}
+
+.input {
+  @include m.input;
+  padding-right: 2.75rem;
+
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.submit {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: grid;
+  width: 2.75rem;
+  place-items: center;
+  color: var(--color-muted);
+
+  @include m.hover {
+    color: var(--color-fg);
+  }
+}

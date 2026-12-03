@@ -1,0 +1,43 @@
+@use "../../../styles/mixins" as m;
+
+.bar {
+  display: grid;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+
+  @include m.up(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--color-border);
+
+    @include m.up(sm) {
+      border-bottom: 0;
+      border-right: 1px solid var(--color-border);
+    }
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--color-accent);
+}
+
+.title {
+  font-weight: 500;
+}
+
+.text {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  @include m.text(sm);
+}

@@ -1,0 +1,53 @@
+@use "../../../styles/mixins" as m;
+
+.title {
+  @include m.page-title;
+}
+
+.form {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+
+  @include m.up(lg) {
+    grid-template-columns: 1fr 23rem;
+    align-items: start;
+  }
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.address {
+  display: grid;
+  gap: 1rem;
+
+  @include m.up(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wide {
+  @include m.up(sm) {
+    grid-column: span 2 / span 2;
+  }
+}
+
+.muted {
+  color: var(--color-muted);
+  @include m.text(sm);
+}
+
+.danger {
+  color: var(--color-danger);
+  @include m.text(sm);
+}
+
+.fieldError {
+  margin-top: 0.5rem;
+  color: var(--color-danger);
+  @include m.text(xs);
+}

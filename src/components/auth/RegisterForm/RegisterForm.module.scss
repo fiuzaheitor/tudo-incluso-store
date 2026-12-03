@@ -1,0 +1,23 @@
+@use "../../../styles/mixins" as m;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.switch {
+  color: var(--color-muted);
+  text-align: center;
+  @include m.text(sm);
+}
+
+.switchLink {
+  color: var(--color-fg);
+  font-weight: 500;
+  text-underline-offset: 4px;
+
+  @include m.hover {
+    text-decoration: underline;
+  }
+}

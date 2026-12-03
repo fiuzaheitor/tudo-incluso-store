@@ -1,0 +1,31 @@
+@use "../../../styles/mixins" as m;
+
+.strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow: hidden;
+
+  @include m.up(sm) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include m.up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include m.up(lg) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  width: 10rem;
+  height: 7.5rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-card);
+
+  @include m.up(sm) {
+    width: auto;
+  }
+}

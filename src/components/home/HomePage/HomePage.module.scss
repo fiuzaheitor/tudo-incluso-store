@@ -1,0 +1,13 @@
+@use "../../../styles/mixins" as m;
+
+.sections {
+  @include m.shell;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  padding-top: 4rem;
+
+  @include m.up(sm) {
+    gap: 6rem;
+  }
+}
